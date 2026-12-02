@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>SondasMar Exportador</title>
+    <style>
+        :root { color-scheme: light; font: 16px/1.6 system-ui, sans-serif; color: #152d22; background: #eff5f0; }
+        body { margin: 0; padding: clamp(20px, 7vw, 80px); }
+        main { max-width: 640px; margin: auto; padding: clamp(24px, 5vw, 48px); background: #fff;
+            border: 1px solid #c4d5c9; border-radius: 16px; }
+        h1 { margin: 0 0 8px; line-height: 1.2; font-size: clamp(28px, 6vw, 42px); }
+        p { margin: 0 0 20px; }
+        ol { margin-bottom: 0; padding-left: 24px; }
+        li + li { margin-top: 8px; }
+        .favorito { display: inline-block; padding: 10px 16px; margin: 8px 0 4px;
+            border-radius: 7px; background: #146941; color: #fff; text-decoration: none; font-weight: 650; cursor: grab; }
+    </style>
+</head>
+<body>
+    <main>
+        <h1>SondasMar Exportador</h1>
+        <p>Consulte as pendências de uma ou mais sondas e baixe um arquivo Excel.</p>
+        <ol>
+            <li>Mostre a barra de favoritos do Edge com <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>B</kbd>.</li>
+            <li>Arraste o botão para a barra de favoritos.<br>
+                <a id="favorito" class="favorito" href="#" draggable="true">SondasMar Exportador</a>
+            </li>
+            <li>Abra a lista de <strong>Pendências</strong> no SondasMar com sua sessão ativa e clique no favorito.</li>
+        </ol>
+    </main>
+    <script>
+        const favorito = document.getElementById('favorito');
+        const scriptUrl = new URL('sondasmar-exportador.js', location.href).href;
+        const portal = 'https://sondasmar.ep.petrobras.com.br';
+        const caminho = '/SondasMar/pendencias/listaPendencias';
+        favorito.href = 'javascript:(function(){' +
+            'if(location.origin!==' + JSON.stringify(portal) + '||location.pathname.replace(/\\/$/,\'\')!==' +
+            JSON.stringify(caminho) + '){alert(\'Abra a lista de Pendências do SondasMar e clique no favorito novamente.\');return;}' +
+            'var s=document.createElement(\'script\');' +
+            's.src=' + JSON.stringify(scriptUrl) + ';s.referrerPolicy=\'no-referrer\';' +
+            's.onerror=function(){alert(\'O Edge não conseguiu carregar o exportador. Confira a publicação do GitHub Pages.\');};' +
+            'document.head.appendChild(s);' +
+            '})();';
+        favorito.addEventListener('click', evento => {
+            evento.preventDefault();
+            alert('Arraste este botão para a barra de favoritos do Edge.');
+        });
+    </script>
+</body>
+</html>
